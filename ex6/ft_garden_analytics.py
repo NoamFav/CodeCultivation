@@ -5,64 +5,79 @@ class Plant:
             float(height) if self._validate(height, "Height") else 0.0
         )
         self._age = age if self._validate(age, "Age") else 0
-        print(f"Plant created: {self}")
 
     def __str__(self) -> str:
-        return f"{self.name}: {self.height}cm, {self.age} days old"
+        return f"{self._name}: {self._height}cm, {self._age} days old"
 
-    @staticmethod
-    def is_older_than_year(age: int) -> bool:
-        return age > 365
+    def show(self) -> None:
+        print(self)
 
-    def grow(self, rate: float, days: int = 1) -> None:
-        self.age += days
-        self.height = round(self.height + rate * days, 1)
+    def grow(self, rate: float) -> bool:
+        if self._validate(rate, "Height"):
+            self._height = round(self._height + rate, 1)
+            return True
+        return False
 
-    def _validate(self, value: float, name: str) -> bool:
-        if value < 0:
-            print(f"{self._name}: Error, {name} can't be negative ({value})")
-            print(f"{name} updat rejected")
-            return False
-        return True
+    def age(self, days: int) -> bool:
+        if self._validate(days, "Age"):
+            self._age += days
+            return True
+        return False
 
     @property
     def name(self) -> str:
         return self._name
 
-    @property
-    def height(self) -> float:
+    def _validate(self, value: float, name: str) -> bool:
+        if value < 0:
+            print(f"{self._name}: Error, {name} can't be negative ({value})")
+            print(f"{name} update rejected")
+            return False
+        return True
+
+    def get_height(self) -> float:
         return self._height
 
-    @height.setter
-    def height(self, height: float) -> None:
+    def set_height(self, height: float) -> None:
         if self._validate(height, "Height"):
             self._height = float(height)
-            print(f"Height updated: {self.height}cm")
+            print(f"Height updated: {self._height}cm")
 
-    @property
-    def age(self) -> int:
+    def get_age(self) -> int:
         return self._age
 
-    @age.setter
-    def age(self, age: int) -> None:
+    def set_age(self, age: int) -> None:
         if self._validate(age, "Age"):
             self._age = age
-            print(f"Age updated: {age} days")
+            print(f"Age updated: {self._age} days")
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str) -> None:
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        bloomed: bool = False,
+    ) -> None:
         super().__init__(name, height, age)
         self._color = color
+        self._bloomed = bloomed
 
     def __str__(self) -> str:
-        return f"{super().__str__()}\n Color: {self.color}"
+        status = (
+            "is blooming beautifully!"
+            if self._bloomed
+            else "has not bloomed yet"
+        )
+        return (
+            f"{super().__str__()}\nColor: {self.color}\n{self._name} {status}"
+        )
 
-    def bloom(self, isblooming: bool) -> None:
-        if isblooming:
-            print(f"{self.name} is blooming beautifully!")
-        else:
-            print(f"{self.name} has not bloomed yet")
+    def bloom(self) -> None:
+        if not self._bloomed:
+            self._bloomed = True
 
     @property
     def color(self) -> str:
@@ -77,12 +92,12 @@ class Tree(Plant):
         self._trunk_diameter = trunk_diameter
 
     def __str__(self) -> str:
-        return f"{super().__str__()}\n Trunk diameter: {self.trunk_diameter}"
+        return f"{super().__str__()}\nTrunk diameter: {self.trunk_diameter}cm"
 
     def produce_shade(self) -> None:
         print(
-            f"Tree {self.name} now produces a shade of {self.height}"
-            f"long and {self.trunk_diameter}cm wide"
+            f"Tree {self._name} now produces a shade of {self._height}cm"
+            f" long and {self.trunk_diameter}cm wide"
         )
 
     @property
@@ -90,18 +105,13 @@ class Tree(Plant):
         return self._trunk_diameter
 
 
-class Vegetables(Plant):
+class Vegetable(Plant):
     def __init__(
-        self,
-        name: str,
-        height: float,
-        age: int,
-        harvest_season: str,
-        nutritional_value: int,
+        self, name: str, height: float, age: int, harvest_season: str
     ) -> None:
         super().__init__(name, height, age)
         self._harvest_season = harvest_season
-        self._nutritional_value = nutritional_value
+        self._nutritional_value = 0
 
     def __str__(self) -> str:
         return (
@@ -110,13 +120,21 @@ class Vegetables(Plant):
             f"Nutritional value: {self.nutritional_value}"
         )
 
-    def grow(
-        self, rate: float, days: int = 1, *, nutritional_rate: float = 1.0
-    ) -> None:
-        super().grow(rate, days)
-        self.nutritional_value = int(
-            self.nutritional_value + nutritional_rate * days,
-        )
+    def grow(self, rate: float) -> bool:
+        if super().grow(rate):
+            if rate and rate % 10 == 0:
+                self._nutritional_value += 10
+            self._nutritional_value += 1
+            return True
+        return False
+
+    def age(self, days: int) -> bool:
+        if super().age(days):
+            if days and days % 10 == 0:
+                self._nutritional_value += 10
+            self._nutritional_value += 1
+            return True
+        return False
 
     @property
     def harvest_season(self) -> str:
@@ -126,13 +144,5 @@ class Vegetables(Plant):
     def nutritional_value(self) -> int:
         return self._nutritional_value
 
-    @nutritional_value.setter
-    def nutritional_value(self, nutritional_value: int):
-        if self._validate(
-            nutritional_value,
-            "Nutritional value",
-        ):
-            self._nutritional_value = nutritional_value
-            print(
-                f"Nutritional value updated: {nutritional_value}",
-            )
+if __name__ == "__main__":
+
