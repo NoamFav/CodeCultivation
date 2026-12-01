@@ -289,7 +289,7 @@ if __name__ == "__main__":
         color = Ui.GREEN if verdict else Ui.RED
         print(
             f"Is {days} days more than a year? -> "
-            f"{ui.paint(str(verdict), Ui.BOLD + color)}"
+            f"{Ui.BOLD}{color}{verdict}{Ui.RESET}"
         )
     print()
 

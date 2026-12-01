@@ -92,7 +92,7 @@ if __name__ == "__main__":
     ui = Ui()
     ui.header("Garden Security System")
     plant = Plant("Lilith", 20, 1210)
-    print(f"{ui.paint(f'{Ui.BLUE}Plant created:', Ui.BOLD)} {plant}")
+    print(f"{ui.paint('Plant created:', Ui.BOLD + Ui.BLUE)} {plant}")
     print()
 
     ui.section("Valid updates")
