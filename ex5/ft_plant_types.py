@@ -1,4 +1,36 @@
+class Ui:
+    RESET = "\033[0m"
+    BOLD = "\033[1m"
+    DIM = "\033[2m"
+    ITALIC = "\033[3m"
+
+    RED = "\033[38;5;203m"
+    GREEN = "\033[38;5;114m"
+    YELLOW = "\033[38;5;221m"
+    BLUE = "\033[38;5;111m"
+    MAGENTA = "\033[38;5;176m"
+    CYAN = "\033[38;5;80m"
+    GREY = "\033[38;5;245m"
+
+    def paint(self, text: str, style: str) -> str:
+        return f"{style}{text}{self.RESET}"
+
+    def header(self, title: str) -> None:
+        print(self.paint(f"═══ {title} ═══", self.BOLD + self.GREEN))
+
+    def section(self, title: str) -> None:
+        print(self.paint(f"▸ {title}", self.BOLD + self.CYAN))
+
+    def note(self, text: str) -> None:
+        print(self.paint(f"[{text}]", self.DIM + self.ITALIC + self.GREY))
+
+    def error(self, text: str) -> None:
+        print(self.paint(text, self.BOLD + self.RED))
+
+
 class Plant:
+    _ui = Ui()
+
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
         self._height = (
@@ -7,7 +39,11 @@ class Plant:
         self._age = age if self._validate(age, "Age") else 0
 
     def __str__(self) -> str:
-        return f"{self._name}: {self._height}cm, {self._age} days old"
+        return (
+            f"{Ui.BOLD}{Ui.MAGENTA}{self._name}{Ui.RESET}: "
+            f"{Ui.GREEN}{self._height}cm{Ui.RESET}, "
+            f"{Ui.YELLOW}{self._age} days old{Ui.RESET}"
+        )
 
     def show(self) -> None:
         print(self)
@@ -30,8 +66,10 @@ class Plant:
 
     def _validate(self, value: float, name: str) -> bool:
         if value < 0:
-            print(f"{self._name}: Error, {name} can't be negative ({value})")
-            print(f"{name} update rejected")
+            self._ui.error(
+                f"{self._name}: Error, {name} can't be negative ({value})"
+            )
+            self._ui.error(f"{name} update rejected")
             return False
         return True
 
@@ -69,12 +107,14 @@ class Flower(Plant):
 
     def __str__(self) -> str:
         status = (
-            "is blooming beautifully!"
+            f"{Ui.BOLD}{Ui.BLUE}is blooming beautifully!{Ui.RESET}"
             if self._bloomed
-            else "has not bloomed yet"
+            else f"{Ui.GREY}has not bloomed yet{Ui.RESET}"
         )
         return (
-            f"{super().__str__()}\nColor: {self.color}\n{self._name} {status}"
+            f"{super().__str__()}\n"
+            f"{Ui.GREY}Color:{Ui.RESET} {Ui.CYAN}{self.color}{Ui.RESET}\n"
+            f"{Ui.BOLD}{self._name}{Ui.RESET} {status}"
         )
 
     def bloom(self) -> None:
@@ -94,12 +134,17 @@ class Tree(Plant):
         self._trunk_diameter = trunk_diameter
 
     def __str__(self) -> str:
-        return f"{super().__str__()}\nTrunk diameter: {self.trunk_diameter}cm"
+        return (
+            f"{super().__str__()}\n"
+            f"{Ui.GREY}Trunk diameter:{Ui.RESET} "
+            f"{Ui.CYAN}{self.trunk_diameter}cm{Ui.RESET}"
+        )
 
     def produce_shade(self) -> None:
         print(
-            f"Tree {self._name} now produces a shade of {self._height}cm"
-            f" long and {self.trunk_diameter}cm wide"
+            f"Tree {Ui.BOLD}{self._name}{Ui.RESET} now produces a shade of "
+            f"{Ui.GREEN}{self._height}cm{Ui.RESET} long and "
+            f"{Ui.CYAN}{self.trunk_diameter}cm{Ui.RESET} wide"
         )
 
     @property
@@ -118,8 +163,10 @@ class Vegetable(Plant):
     def __str__(self) -> str:
         return (
             f"{super().__str__()}\n"
-            f"Harvest season: {self.harvest_season}\n"
-            f"Nutritional value: {self.nutritional_value}"
+            f"{Ui.GREY}Harvest season:{Ui.RESET} "
+            f"{Ui.CYAN}{self.harvest_season}{Ui.RESET}\n"
+            f"{Ui.GREY}Nutritional value:{Ui.RESET} "
+            f"{Ui.BOLD}{Ui.GREEN}{self.nutritional_value}{Ui.RESET}"
         )
 
     def grow(self, rate: float) -> bool:
@@ -148,25 +195,34 @@ class Vegetable(Plant):
 
 
 if __name__ == "__main__":
-    print("=== Garden Plant Types ===")
+    ui = Ui()
+    ui.header("Garden Plant Types")
 
-    print("=== Flower")
-    flower = Flower("Rose", 20, 30, "Black", False)
+    ui.section("Flower")
+    flower = Flower("Rose", 20, 30, "Black")
     flower.show()
-    print("[asking the rose to bloom]")
+    ui.note("asking the rose to bloom")
     flower.bloom()
     flower.show()
+    print()
 
-    print("=== Tree")
+    ui.section("Tree")
     tree = Tree("Forbidden", 1500, 36500, 130)
     tree.show()
-    print("[asking the Forbidden tree to produce shade]")
+    ui.note("asking the Forbidden tree to produce shade")
     tree.produce_shade()
+    print()
 
-    print("=== Vegetable")
+    ui.section("Vegetable")
     veg = Vegetable("Apple", 5, 8, "Spring")
     veg.show()
-    print("Make apple grow and age for 10 days")
+    ui.note("make the apple grow and age for 10 days")
     veg.age(10)
     veg.grow(0.2)
+    veg.show()
+    print()
+
+    ui.section("Rejected updates")
+    veg.grow(-3)
+    veg.age(-1)
     veg.show()
