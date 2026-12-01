@@ -14,7 +14,7 @@ class Plant:
         self._height += rate
         self._height = round(self._height, 1)
 
-    def age(self, days: int):
+    def age(self, days: int) -> None:
         self._age += days
 
 

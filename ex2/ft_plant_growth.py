@@ -18,7 +18,7 @@ class Plant:
         self._age += days
 
 
-def grow_age(plant: Plant, rate: float, days: int):
+def grow_age(plant: Plant, rate: float, days: int = 7) -> None:
     plant.show()
     start = plant._height
     for i in range(days):
@@ -36,4 +36,4 @@ if __name__ == "__main__":
         Plant("Roses", 20, 10),
         Plant("Golden apple", 312, 323912),
     ]
-    grow_age(plants[0], 0.2, 10)
+    grow_age(plants[0], 0.2)
