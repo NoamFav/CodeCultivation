@@ -34,18 +34,20 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
-    def set_height(self, height: float) -> None:
+    def set_height(self, height: float) -> bool:
         if self._validate(height, "Height"):
             self._height = float(height)
-            print(f"Height updated: {self._height}cm")
+            return True
+        return False
 
     def get_age(self) -> int:
         return self._age
 
-    def set_age(self, age: int) -> None:
+    def set_age(self, age: int) -> bool:
         if self._validate(age, "Age"):
             self._age = age
-            print(f"Age updated: {self._age} days")
+            return True
+        return False
 
 
 if __name__ == "__main__":
@@ -53,8 +55,10 @@ if __name__ == "__main__":
     plant = Plant("Lilith", 20, 1210)
     print(f"Plant created: {plant}")
     print()
-    plant.set_height(25.0)
-    plant.set_age(30)
+    if plant.set_height(25.0):
+        print(f"Height updated: {plant.get_height()}cm")
+    if plant.set_age(30):
+        print(f"Age updated: {plant.get_age()} days old")
     print()
     plant.set_height(-21)
     plant.set_age(-10)

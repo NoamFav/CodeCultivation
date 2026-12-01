@@ -65,18 +65,20 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
-    def set_height(self, height: float) -> None:
+    def set_height(self, height: float) -> bool:
         if self._validate(height, "Height"):
             self._height = float(height)
-            print(f"Height updated: {self._height}cm")
+            return True
+        return False
 
     def get_age(self) -> int:
         return self._age
 
-    def set_age(self, age: int) -> None:
+    def set_age(self, age: int) -> bool:
         if self._validate(age, "Age"):
             self._age = age
-            print(f"Age updated: {self._age} days")
+            return True
+        return False
 
     @staticmethod
     def is_older_than_year(age: int) -> bool:
