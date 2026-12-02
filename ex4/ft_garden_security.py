@@ -33,9 +33,7 @@ class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = (
-            float(height) if self._validate(height, "Height") else 0.0
-        )
+        self._height = height if self._validate(height, "Height") else 0.0
         self._age = age if self._validate(age, "Age") else 0
 
     def __str__(self) -> str:
@@ -56,10 +54,6 @@ class Plant:
         if self._validate(days, "Age"):
             self._age += days
 
-    @property
-    def name(self) -> str:
-        return self._name
-
     def _validate(self, value: float, name: str) -> bool:
         if value < 0:
             self._ui.error(
@@ -74,7 +68,7 @@ class Plant:
 
     def set_height(self, height: float) -> bool:
         if self._validate(height, "Height"):
-            self._height = float(height)
+            self._height = height
             return True
         return False
 

@@ -59,9 +59,7 @@ class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = (
-            float(height) if self._validate(height, "Height") else 0.0
-        )
+        self._height = height if self._validate(height, "Height") else 0.0
         self._age = age if self._validate(age, "Age") else 0
         self._stats = Plant._Stats()
 
@@ -90,10 +88,6 @@ class Plant:
             return True
         return False
 
-    @property
-    def name(self) -> str:
-        return self._name
-
     def _validate(self, value: float, name: str) -> bool:
         if value < 0:
             self._ui.error(
@@ -103,12 +97,15 @@ class Plant:
             return False
         return True
 
+    def get_name(self) -> str:
+        return self._name
+
     def get_height(self) -> float:
         return self._height
 
     def set_height(self, height: float) -> bool:
         if self._validate(height, "Height"):
-            self._height = float(height)
+            self._height = height
             return True
         return False
 
@@ -154,17 +151,13 @@ class Flower(Plant):
         )
         return (
             f"{super().__str__()}\n"
-            f"{Ui.GREY}Color:{Ui.RESET} {Ui.CYAN}{self.color}{Ui.RESET}\n"
+            f"{Ui.GREY}Color:{Ui.RESET} {Ui.CYAN}{self._color}{Ui.RESET}\n"
             f"{Ui.BOLD}{self._name}{Ui.RESET} {status}"
         )
 
     def bloom(self) -> None:
         if not self._bloomed:
             self._bloomed = True
-
-    @property
-    def color(self) -> str:
-        return self._color
 
 
 class Tree(Plant):
@@ -192,20 +185,16 @@ class Tree(Plant):
         return (
             f"{super().__str__()}\n"
             f"{Ui.GREY}Trunk diameter:{Ui.RESET} "
-            f"{Ui.CYAN}{self.trunk_diameter}cm{Ui.RESET}"
+            f"{Ui.CYAN}{self._trunk_diameter}cm{Ui.RESET}"
         )
 
     def produce_shade(self) -> None:
         print(
             f"Tree {Ui.BOLD}{self._name}{Ui.RESET} now produces a shade of "
             f"{Ui.GREEN}{self._height}cm{Ui.RESET} long and "
-            f"{Ui.CYAN}{self.trunk_diameter}cm{Ui.RESET} wide"
+            f"{Ui.CYAN}{self._trunk_diameter}cm{Ui.RESET} wide"
         )
         self._stats.add_shade()
-
-    @property
-    def trunk_diameter(self) -> float:
-        return self._trunk_diameter
 
 
 class Vegetable(Plant):
@@ -220,9 +209,9 @@ class Vegetable(Plant):
         return (
             f"{super().__str__()}\n"
             f"{Ui.GREY}Harvest season:{Ui.RESET} "
-            f"{Ui.CYAN}{self.harvest_season}{Ui.RESET}\n"
+            f"{Ui.CYAN}{self._harvest_season}{Ui.RESET}\n"
             f"{Ui.GREY}Nutritional value:{Ui.RESET} "
-            f"{Ui.BOLD}{Ui.GREEN}{self.nutritional_value}{Ui.RESET}"
+            f"{Ui.BOLD}{Ui.GREEN}{self._nutritional_value}{Ui.RESET}"
         )
 
     def grow(self, rate: float) -> bool:
@@ -241,17 +230,9 @@ class Vegetable(Plant):
             return True
         return False
 
-    @property
-    def harvest_season(self) -> str:
-        return self._harvest_season
-
-    @property
-    def nutritional_value(self) -> int:
-        return self._nutritional_value
-
 
 def display_stats(plant: Plant) -> None:
-    Ui().note(f"statistics for {plant.name}")
+    Ui().note(f"statistics for {plant.get_name()}")
     plant.show_stats()
 
 
