@@ -138,7 +138,7 @@ class Flower(Plant):
         name: str,
         height: float,
         age: int,
-        color: str,
+        color: str = "Unknown",
         bloomed: bool = False,
     ) -> None:
         super().__init__(name, height, age)
@@ -177,7 +177,7 @@ class Tree(Plant):
             self._shade += 1
 
     def __init__(
-        self, name: str, height: float, age: int, trunk_diameter: float
+        self, name: str, height: float, age: int, trunk_diameter: float = 0.0
     ) -> None:
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
@@ -201,7 +201,11 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(
-        self, name: str, height: float, age: int, harvest_season: str
+        self,
+        name: str,
+        height: float,
+        age: int,
+        harvest_season: str = "Unknown",
     ) -> None:
         super().__init__(name, height, age)
         self._harvest_season = harvest_season
@@ -244,7 +248,7 @@ class Seed(Flower):
         name: str,
         height: float,
         age: int,
-        color: str,
+        color: str = "Unknown",
         bloomed: bool = False,
     ) -> None:
         super().__init__(name, height, age, color, bloomed)
