@@ -34,7 +34,7 @@ def garden_intro(name: str, plant: str, height: int, age: int) -> None:
     ui.section(f"Plant: {plant}")
     ui.section(f"Height: {height}cm")
     ui.section(f"Age: {age} days")
-    ui.header("End of Program")
+    ui.header("Behold, It Was Very Good")
 
 
 if __name__ == "__main__":

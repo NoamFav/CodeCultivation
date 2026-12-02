@@ -93,7 +93,9 @@ class Plant:
             self._ui.error(
                 f"{self._name}: Error, {name} can't be negative ({value})"
             )
-            self._ui.error(f"{name} update rejected")
+            self._ui.error(
+                f"The flaming sword turns every way: {name} update rejected"
+            )
             return False
         return True
 
@@ -124,7 +126,7 @@ class Plant:
 
     @classmethod
     def anonymous(cls) -> "Plant":
-        return cls("Unknown plant", 0, 0)
+        return cls("Unnamed by Adam", 0, 0)
 
     def show_stats(self) -> None:
         self._stats.display()
@@ -262,7 +264,7 @@ class Seed(Flower):
 
 if __name__ == "__main__":
     ui = Ui()
-    ui.header("Garden statistics")
+    ui.header("Numbers")
 
     ui.section("Check year-old")
     for days in (30, 400):
@@ -275,7 +277,7 @@ if __name__ == "__main__":
     print()
 
     ui.section("Flower")
-    rose = Flower("Rose", 15, 10, "red")
+    rose = Flower("Rose of Sharon", 15, 10, "red")
     rose.show()
     display_stats(rose)
     ui.note("asking the rose to grow and bloom")
@@ -286,12 +288,12 @@ if __name__ == "__main__":
     print()
 
     ui.section("Tree")
-    oak = Tree("Oak", 200, 365, 5.0)
-    oak.show()
-    display_stats(oak)
-    ui.note("asking the oak to produce shade")
-    oak.produce_shade()
-    display_stats(oak)
+    life = Tree("Tree of Life", 200, 353685, 5.0)
+    life.show()
+    display_stats(life)
+    ui.note("asking the Tree of Life to produce shade")
+    life.produce_shade()
+    display_stats(life)
     print()
 
     ui.section("Seed")

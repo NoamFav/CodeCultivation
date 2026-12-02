@@ -69,10 +69,10 @@ def grow_age(plant: Plant, rate: float, days: int = 7) -> None:
 
 
 if __name__ == "__main__":
-    Ui().header("Garden Plant Growth")
+    Ui().header("Be Fruitful and Multiply")
     plants: list[Plant] = [
         Plant("Lilith", 10, 10),
-        Plant("Roses", 20, 10),
-        Plant("Golden apple", 312, 323912),
+        Plant("Rose of Sharon", 20, 10),
+        Plant("Fig", 312, 323912),  # malum: apple, or evil
     ]
     grow_age(plants[0], 0.2)

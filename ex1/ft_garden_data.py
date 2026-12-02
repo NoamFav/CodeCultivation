@@ -47,11 +47,11 @@ class Plant:
 
 if __name__ == "__main__":
     ui = Ui()
-    ui.header("Garden Plant Registry")
+    ui.header("The Book of the Generations")
     plants: list[Plant] = [
         Plant("Lilith", 10, 10),
-        Plant("Roses", 20, 10),
-        Plant("Golden apple", 312, 323912),
+        Plant("Rose of Sharon", 20, 10),
+        Plant("Fig", 312, 323912),
     ]
     for plant in plants:
         plant.show()

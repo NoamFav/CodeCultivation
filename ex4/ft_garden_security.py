@@ -59,7 +59,9 @@ class Plant:
             self._ui.error(
                 f"{self._name}: Error, {name} can't be negative ({value})"
             )
-            self._ui.error(f"{name} update rejected")
+            self._ui.error(
+                f"The flaming sword turns every way: {name} update rejected"
+            )
             return False
         return True
 
@@ -84,9 +86,9 @@ class Plant:
 
 if __name__ == "__main__":
     ui = Ui()
-    ui.header("Garden Security System")
+    ui.header("East of Eden")
     plant = Plant("Lilith", 20, 1210)
-    print(f"{ui.paint('Plant created:', Ui.BOLD + Ui.BLUE)} {plant}")
+    print(f"{ui.paint('Brought forth:', Ui.BOLD + Ui.BLUE)} {plant}")
     print()
 
     ui.section("Valid updates")

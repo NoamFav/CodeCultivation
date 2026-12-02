@@ -54,14 +54,18 @@ class Plant:
 
 if __name__ == "__main__":
     ui = Ui()
-    ui.header("Plant Factory Output")
+    ui.header("The Third Day")
+    ui.note(
+        "Day 3: Let the earth bring forth grass, the herb yielding seed, "
+        "and the fruit tree yielding fruit after his kind"
+    )
     plants: list[Plant] = [
         Plant("Lilith", 10, 10),
-        Plant("Roses", 20, 10),
-        Plant("Golden apple", 312, 323912),
+        Plant("Rose of Sharon", 20, 10),
+        Plant("Fig", 312, 323912),  # malum: apple, or evil
         Plant("Lily of the Valley", 49, 21),
         Plant("Tulips", 32, 32),
     ]
     for plant in plants:
-        print(ui.paint("Created:", Ui.BOLD + Ui.CYAN), end=" ")
+        print(ui.paint("Brought forth:", Ui.BOLD + Ui.CYAN), end=" ")
         plant.show()

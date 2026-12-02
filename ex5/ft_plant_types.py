@@ -63,7 +63,9 @@ class Plant:
             self._ui.error(
                 f"{self._name}: Error, {name} can't be negative ({value})"
             )
-            self._ui.error(f"{name} update rejected")
+            self._ui.error(
+                f"The flaming sword turns every way: {name} update rejected"
+            )
             return False
         return True
 
@@ -174,10 +176,10 @@ class Vegetable(Plant):
 
 if __name__ == "__main__":
     ui = Ui()
-    ui.header("Garden Plant Types")
+    ui.header("After His Kind")
 
     ui.section("Flower")
-    flower = Flower("Rose", 20, 30, "Black")
+    flower = Flower("Rose of Sharon", 20, 30, "Black")
     flower.show()
     ui.note("asking the rose to bloom")
     flower.bloom()
@@ -185,16 +187,16 @@ if __name__ == "__main__":
     print()
 
     ui.section("Tree")
-    tree = Tree("Forbidden", 1500, 36500, 130)
+    tree = Tree("Knowledge of Good and Evil", 1500, 36500, 130)
     tree.show()
-    ui.note("asking the Forbidden tree to produce shade")
+    ui.note("asking the forbidden tree to produce shade")
     tree.produce_shade()
     print()
 
     ui.section("Vegetable")
     veg = Vegetable("Apple", 5, 8, "Spring")
     veg.show()
-    ui.note("make the apple grow and age for 10 days")
+    ui.note("make thy apple grow and age for 10 days")
     veg.age(10)
     veg.grow(0.2)
     veg.show()
